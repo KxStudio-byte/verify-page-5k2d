@@ -10,12 +10,12 @@
 <title>学籍/学历/学位在线验证报告查询_中国高等教育学生信息网（学信网）</title>
 <style>
   :root{
-    --teal:#0f9f9a;
-    --teal-d:#0b8681;
-    --teal-l:#eafaf8;
-    --ink:#2b2f33;
-    --gray:#6b7280;
-    --line:#e6ebef;
+    --teal:#00bac7;
+    --teal-d:#00a5b1;
+    --teal-l:#fafbfb;
+    --ink:#2a3839;
+    --gray:#889098;
+    --line:#e6e6e6;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -46,14 +46,18 @@
 
   /* ---------- layout ---------- */
   .main{display:flex;align-items:stretch;min-height:calc(100vh - 142px);background:#fff}
-  .side{width:230px;flex:none;background:#fff;border-right:1px solid var(--line);padding-top:14px}
-  .side a{display:block;padding:13px 18px;font-size:13.5px;color:#4c545c;border-left:3px solid transparent}
-  .side a:hover{background:#f7fbfb;color:var(--teal)}
-  .side a.on{background:var(--teal-l);border-left-color:var(--teal);color:var(--teal-d);font-weight:600}
-  .side .sub{margin:26px 18px 0;font-size:12.5px;color:#7d858d}
-  .side .sub b{display:block;font-size:13px;color:#4c545c;font-weight:600;margin-bottom:8px}
-  .side .sub p{margin:0 0 6px;line-height:1.7;color:#6d757d}
-  .side .sub em{font-style:normal;color:#9aa2aa;font-size:11.5px}
+  .side{width:230px;flex:none;background:#fff;border-right:1px solid var(--line);padding:18px 0 24px}
+  .side a{display:block;position:relative;padding:13px 22px;font-size:16px;line-height:28px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .side a:after{content:"";display:block;width:5px;position:absolute;top:0;bottom:0;right:0;background:transparent}
+  .side a:hover{color:var(--teal);background:var(--teal-l)}
+  .side a:hover:after{background:var(--teal)}
+  .side a.on{color:var(--teal);background:var(--teal-l)}
+  .side a.on:after{background:var(--teal)}
+  .side .sub{padding:16px 20px 0;max-width:240px}
+  .side .sub b{display:block;font-size:18px;color:var(--gray);font-weight:400;line-height:1;margin:0 0 20px}
+  .side .sub p{margin:0 0 2px;font-size:14px;line-height:22px;color:var(--ink)}
+  .side .sub a:hover{color:var(--teal)}
+  .side .sub em{font-style:normal;display:block;font-size:14px;line-height:22px;color:var(--gray)}
 
   .view{flex:1;min-width:0;padding:18px 26px 60px;background:#fff}
 
@@ -77,7 +81,7 @@
     text-transform:uppercase;
   }
   .panel input::placeholder{letter-spacing:.5px;font-family:inherit;font-size:13px;color:#a9b1b9}
-  .panel input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(15,159,154,.12)}
+  .panel input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(0,186,199,.12)}
   .panel button{
     height:44px;padding:0 30px;border:0;border-radius:2px;background:var(--teal);color:#fff;
     font-size:15px;font-family:inherit;cursor:pointer;letter-spacing:1px;
@@ -98,6 +102,30 @@
   .meta button{background:none;border:1px solid #d8dee4;border-radius:2px;color:#5f676f;font-size:12.5px;padding:5px 12px;cursor:pointer;font-family:inherit}
   .meta button:hover{border-color:var(--teal);color:var(--teal)}
 
+  /* ---------- article (chsi 原文样式) ---------- */
+  .doc{display:none}
+  .doc.on{display:block}
+  .doc .m_s_r{position:relative;padding:20px 30px 20px 30px;min-height:calc(100vh - 250px);font-size:16px;color:var(--ink)}
+  .doc .m_s_r:before{content:"";position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--line)}
+  .doc .wz_page{padding-left:30px;padding-bottom:50px}
+  .doc h2.line-title{padding:30px 0 40px;margin:0 0 30px;font-size:28px;line-height:28px;font-weight:400;text-align:center;border-bottom:1px solid #f0f0f0}
+  .doc h3.h3-sub-tit{font-size:18px;font-weight:700;margin:30px 0 10px}
+  .doc p{line-height:1.8;text-indent:2em;margin:0 0 16px}
+  .doc ul{margin:0 0 16px;padding-left:2em;line-height:1.8}
+  .doc li{line-height:1.8}
+  .doc strong{font-weight:700}
+  .doc .m_s_r a{color:var(--teal)}
+  .doc .m_s_r a:hover{text-decoration:underline}
+  .doc .bg-list-ul{padding:10px 20px;margin-bottom:23px;line-height:36px;background:var(--teal-l);border-radius:4px;color:#5f6666;list-style:none}
+  .doc .bg-list-ul li{position:relative;padding-left:6px}
+  .doc .bg-list-ul li:before{content:" ";position:absolute;top:16px;left:0;width:4px;height:4px;border-radius:50%;background:#a2adad}
+  .doc .img-lists{display:flex;justify-content:center;margin-bottom:40px;padding-left:0;list-style:none}
+  .doc .img-lists li{margin:0 20px;text-align:center;text-indent:0}
+  .doc .cntImg{margin-bottom:20px}
+  .doc .cntImg img{margin:0 auto;display:block}
+  .doc .m_s_r img{max-width:100%;height:auto}
+  .doc .m_cnt_m ul.bg-list-ul{padding-left:20px}
+
   @media print{
     .top,.nav,.side,.hd,.meta{display:none!important}
     .view{padding:0}
@@ -117,50 +145,50 @@
       </div>
     </div>
     <div class="acct">
-      <a href="#">注册</a><i>|</i><a href="#">登录</a><i>|</i><a href="#">English</a>
+      <a href="https://account.chsi.com.cn/account/preregister.action?from=account-login" target="_blank" rel="noopener">注册</a><i>|</i><a href="https://account.chsi.com.cn/passport/login" target="_blank" rel="noopener">登录</a><i>|</i><a href="https://www.chsi.com.cn/en/" target="_blank" rel="noopener">English</a>
     </div>
   </div>
 </header>
 
 <nav class="nav">
   <div class="wrap">
-    <a href="#">首页</a>
-    <a href="#">学籍查询</a>
-    <a href="#">学历查询</a>
-    <a href="#">学位查询</a>
-    <a href="#">在线验证</a>
-    <a href="#">出国教育背景信息服务</a>
-    <a href="#">图像校对</a>
-    <a href="#">学信档案</a>
-    <a href="#">高考</a>
-    <a href="#">研招</a>
-    <a href="#">港澳台招生</a>
-    <a href="#">征兵</a>
-    <a href="#">就业</a>
-    <a href="#">学职平台</a>
+    <a href="https://www.chsi.com.cn/" target="_blank" rel="noopener">首页</a>
+    <a href="https://my.chsi.com.cn/" target="_blank" rel="noopener">学籍查询</a>
+    <a href="https://www.chsi.com.cn/xlcx/index.jsp" target="_blank" rel="noopener">学历查询</a>
+    <a href="https://www.chsi.com.cn/xwcx/index.jsp" target="_blank" rel="noopener">学位查询</a>
+    <a href="https://www.chsi.com.cn/xlcx/bgcx.jsp" target="_blank" rel="noopener">在线验证</a>
+    <a href="https://www.chsi.com.cn/xlrz/cgjy/" target="_blank" rel="noopener">出国教育背景信息服务</a>
+    <a href="https://my.chsi.com.cn/archive/index.jsp#txjd" target="_blank" rel="noopener">图像校对</a>
+    <a href="https://my.chsi.com.cn/" target="_blank" rel="noopener">学信档案</a>
+    <a href="https://gaokao.chsi.com.cn/" target="_blank" rel="noopener">高考</a>
+    <a href="https://yz.chsi.com.cn/" target="_blank" rel="noopener">研招</a>
+    <a href="https://www.gatzs.com.cn/" target="_blank" rel="noopener">港澳台招生</a>
+    <a href="https://www.gfbzb.gov.cn/" target="_blank" rel="noopener">征兵</a>
+    <a href="https://www.ncss.cn/" target="_blank" rel="noopener">就业</a>
+    <a href="https://xz.chsi.com.cn/" target="_blank" rel="noopener">学职平台</a>
   </div>
 </nav>
 
 <div class="main">
   <aside class="side">
-    <a class="on" href="#">在线验证</a>
-    <a href="#">验证报告简介</a>
-    <a href="#">防伪措施</a>
-    <a href="#">验证真伪</a>
-    <a href="#">特点和用途</a>
-    <a href="#">如何申请</a>
-    <a href="#">如何使用</a>
-    <a href="#">延长验证有效期</a>
-    <a href="#">特别声明</a>
+    <a class="on" href="#" data-page="bgcx">在线验证</a>
+    <a href="#" data-page="bgys">验证报告简介</a>
+    <a href="#" data-page="fwcs">防伪措施</a>
+    <a href="#" data-page="yzzw">验证真伪</a>
+    <a href="#" data-page="tdhyt">特点和用途</a>
+    <a href="#" data-page="rhsq">如何申请</a>
+    <a href="#" data-page="rhsy">如何使用</a>
+    <a href="#" data-page="rhyq">延长验证有效期</a>
+    <a href="#" data-page="tbsm">特别声明</a>
     <div class="sub">
       <b>重要告知</b>
-      <p>关于调整学籍/学历/学位在线验证报告翻译件和学位认证报告翻译件的说明</p>
+      <p><a href="https://www.chsi.com.cn/zxyz/202305/20230517/2286956491.html" target="_blank" rel="noopener">关于调整学籍/学历/学位在线验证报告翻译件和学位认证报告翻译件的说明</a></p>
       <em>2023-05-18</em>
     </div>
   </aside>
 
   <main class="view">
-    <div class="hd">
+    <div class="hd" id="hd">
       <h1>学籍/学历/学位在线验证报告查询</h1>
       <div class="tools">
         <div class="lang">报告语种　<b>中文</b>　英文</div>
@@ -182,7 +210,7 @@
       <div class="err" id="err"></div>
       <div class="note">
         验证码见报告下方「在线验证码」一栏；也可用学信网 App 扫描报告二维码直接查看。<br>
-        查询入口：<a href="https://www.chsi.com.cn/xlcx/bgcx.jsp">https://www.chsi.com.cn/xlcx/bgcx.jsp</a>
+        查询入口：<a href="https://www.chsi.com.cn/xlcx/bgcx.jsp" target="_blank" rel="noopener">https://www.chsi.com.cn/xlcx/bgcx.jsp</a>
       </div>
     </section>
 
@@ -193,24 +221,63 @@
         <button id="again">查询其他验证码</button>
       </div>
     </section>
+
+    <section class="doc" id="doc">
+      <div class="m_s_r"></div>
+    </section>
   </main>
 </div>
 
+<script>
+var DOCS = {"bgys":{"title":"学籍/学历/学位在线验证报告简介","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">学籍/学历/学位在线验证报告简介<\/h2> <ul class=\"bg-list-ul\"> <li>《教育部学历证书电子注册备案表》（中文版/翻译件(英文)）<\/li> <li>《教育部学籍在线验证报告》（中文版/翻译件(英文)）<\/li> <li>《中国高等教育学位在线验证报告》（中文版/翻译件(英文)）<\/li> <\/ul> <p>为满足求职招聘、派遣接收、升学(考研、专升本)、出国留学、出境学习、干部任免、职称评定、信用评估等领域的需要，学信网依托全国高等教育学生信息数据库，面向学籍学历学位信息权属人、社会其他部门及个人提供了学籍、学历、学位网上查询服务，并在此基础上提供了权威、便捷的在线验证服务，包括：《教育部学历证书电子注册备案表》、《教育部学籍在线验证报告》、《中国高等教育学位在线验证报告》。<\/p> <p>学籍学历学位信息权属人可以通过学信档案申请验证报告。验证报告可直接在线打印，或下载保存PDF格式电子版，还可将PDF电子版作为附件发送到指定邮箱。<\/p> <p>在验证有效期内，学籍学历学位信息权属人、社会其他部门及个人可以通过网站的在线验证系统或点击验证报告（电子邮件）中的“点击此处”，免费验证报告的内容，也可以使用学信网手机App或“学信网报告在线验证”微信小程序，扫描报告中的二维码进行验证。<\/p> <p>报告可在验证有效期内多次验证。学籍学历学位信息权属人可在报告到期前一个月内或到期后，通过学信档案延长验证有效期。<\/p> <p class=\"wz-sub-tit\">《教育部学历证书电子注册备案表》样式：<\/p> <ul class=\"img-lists\"> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/xlbg_sample_s.jpg' /><\/a><br/> <strong>i 打印版<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/email-xw.jpg' /><\/a><br/> <strong>ii 电子邮件(html格式)<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/xlbg_sample_s.jpg' /><\/a><br/> <strong>iii PDF电子文档<\/strong> <\/li> <\/ul> <p class=\"wz-sub-tit\">《教育部学历证书电子注册备案表（学历证明书）》样式：<\/p> <ul class=\"img-lists\"> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_zms.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t1.chei.com.cn/chsi/images/yzbg/2022/xlbg_sample_zms_s.jpg' width=\"120\"/><\/a><br/> <strong>i 打印版<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_zms.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/email-xw.jpg' /><\/a><br/> <strong>ii 电子邮件(html格式)<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_zms.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t1.chei.com.cn/chsi/images/yzbg/2022/xlbg_sample_zms_s.jpg' width=\"120\" /><\/a><br/> <strong>iii PDF电子文档<\/strong> <\/li> <\/ul> <p class=\"wz-sub-tit\">《教育部学籍在线验证报告》样式：<\/p> <ul class=\"img-lists\"> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xj.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2024/xjbg_sample_s.jpg' /><\/a><br/> <strong>i 打印版<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xj.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/email-xw.jpg' /><\/a><br/> <strong>ii 电子邮件(html格式)<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xj.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2024/xjbg_sample_s.jpg' /><\/a><br/> <strong>iii PDF电子文档<\/strong> <\/li> <\/ul> <p class=\"wz-sub-tit\">《中国高等教育学位在线验证报告》样式：<\/p> <ul class=\"img-lists\"> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xw.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t1.chei.com.cn/chsi/images/yzbg/2022/xwbg_sample_s.jpg'/><\/a><br/> <strong>i 打印版<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xw.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t4.chei.com.cn/chsi/images/yzbg/2022/email-xw.jpg'/><\/a><br/> <strong>ii 电子邮件(html格式)<\/strong> <\/li> <li> <a href=\"https://www.chsi.com.cn/xlcx/yb_bgys_xw.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\"><img src='https://t1.chei.com.cn/chsi/images/yzbg/2022/xwbg_sample_s.jpg'/><\/a><br/> <strong>iii PDF电子文档<\/strong> <\/li> <\/ul> <a href=\"https://www.chsi.com.cn/xlcx/ybdb.jsp\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">点击查看新旧版所有报告样式>><\/a> <\/div>"},"fwcs":{"title":"在线验证报告采取哪些防伪措施","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">在线验证报告采取哪些防伪措施<\/h2> <p>（1） 在线验证。最有效、最便捷的防伪措施，通过在线验证系统查询或电子版的链接方式，在线核实验证报告内容是否与全国高等教育学籍学历学位电子注册数据库吻合。<\/p> <p>（2） 二维码。将验证报告内容编码到二维码中，增加了验证报告被伪造的难度。 <\/p> <\/div>"},"yzzw":{"title":"在线验证报告如何验证真伪","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">在线验证报告如何验证真伪<\/h2> <p>核实验证报告中的信息是否与全国高等教育学籍学历学位电子注册数据库中的备案内容一致，可以采用以下两种方法：<\/p> <h3 class=\"h3-sub-tit\">（1）在线验证方式：<\/h3> <p>限验证有效期内使用，初次申请的验证报告中文版验证期最多为180天。报告验证有效期到期前1个月，用户可延长验证有效期。<\/p> <p><strong>i<\/strong>&nbsp;&nbsp;点击在线验证报告(邮件版或PDF版)中的在线验证码，可在线验证报告内容。<\/p> <p><strong>ii<\/strong> 登录中国高等教育学生信息网“在线验证”栏目，输入在线验证码可验报告内容。<\/p> <h3 class=\"h3-sub-tit\">（2）二维码验证方式：<\/h3> <p>用学信网App扫描二维码验证。<\/p> <p><img src='https://t3.chei.com.cn/chsi/images/yzzw1.jpg' /><\/p> <\/div>"},"tdhyt":{"title":"在线验证报告的特点和用途","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">在线验证报告的特点和用途<\/h2> <p><strong>（1） 特点：<\/strong>申请方便；使用灵活；验证便捷；多重防伪。<\/p> <p>申请人可同时获得打印版、PDF版和邮件版的验证报告，无论是打印版的复印件，还是PDF版的拷贝件或转发的邮件版，都不会影响验证报告的验证效果。用户可根据需要选择不同版本的验证报告，使用非常灵活。<\/p> <p>验证报告表持有人通过链接方式和系统查询方式进行在线验证，也可以通过扫描二维码的方式进行验证，验证便捷，不需要支付费用。 <\/p> <p>验证报告采用“随机在线验证码”、“二维码”等多重防伪措施。 <\/p> <p><strong>（2） 用途：<\/strong>验证报告可应用于求职招聘、派遣接收、升学(考研、专升本)、出国留学、出境学习、干部任免、职称评定、信用评估等。无论是报告权属人(学生)，还是报告核查方，涉及向第三方提供学籍学历学位等证明材料的，都可以通过网站查询获取。<\/p> <\/div>"},"rhsq":{"title":"如何申请在线验证报告","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">如何申请在线验证报告<\/h2> <h3 class=\"h3-sub-tit\">通过学信档案申请<\/h3> <p>支持申请《教育部学籍在线验证报告》、《教育部学历证书电子注册备案表》、《中国高等教育学位在线验证报告》中文版/翻译件（英文）<\/p> <p>第一步，访问学信网“<a href=\"https://my.chsi.com.cn/\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">学信档案<\/a>”，使用学信网账号进行登录；<\/p> <p>第二步，成功登录后，点击顶部菜单中的“在线验证报告”栏目，可申请《教育部学籍在线验证报告》、《教育部学历证书电子注册备案表》、《中国高等教育学位在线验证报告》中文版。点击顶部菜单中的“出国（境）报告发送”栏目，可申请《教育部学籍在线验证报告》、《教育部学历证书电子注册备案表》、《中国高等教育学位在线验证报告》翻译件（英文）。<\/p> <p style=\"color:#F60;\">（方便您出国留学、出境学习、就业时提供可获得对方认可的英文证明材料，可以使用学信档案“出国（境）报告发送”功能申请学籍、学历、学位在线验证报告的英文翻译件）<\/p> <p style=\"color:#F60;\">（申请在线验证报告翻译件（英文）时，有可能需要进行人工翻译核对，则需3-4个工作日完成）<\/p> <\/div>"},"rhsy":{"title":"如何使用在线验证报告","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">如何使用在线验证报告<\/h2> <p>验证报告申请成功后，会有四个功能按钮（打印备案表、下载备案表、发送备案表、查看二维码）、一个“学信二维码”和一个“在线验证码”。<\/p> <div class=\"cntImg\"><img src='https://t3.chei.com.cn/chsi/images/yzbg/rhsy_1.jpg?v=20230117' alt=\"如何使用验证报告\" /><\/div> <h3 class=\"h3-sub-tit\">四个功能按钮<\/h3> <p>打印备案表：点击打印图标，可以直接打印。<\/p> <div class=\"cntImg\"><img src='https://t2.chei.com.cn/chsi/images/yzbg/rhsy_2.jpg?v=20230117' alt=\"如何使用验证报告\" /><\/div> <p>下载备案表：点击下载图标，可以将PDF版本的备案表下载到本地硬盘。<\/p> <div class=\"cntImg\"><img src='https://t1.chei.com.cn/chsi/images/yzbg/rhsy_3.jpg?v=20230117' alt=\"如何使用验证报告\" /><\/div> <p>发送备案表：点击邮箱图标，在出现的文本输入框中输入邮箱地址，点击“发送”按钮将备案表（邮件中含PDF格式的备案表的附件）发送至此邮箱。登录邮箱查看邮件时，点击“在线验证”可以直接打开网页版在线验证报告。<\/p> <div class=\"cntImg\"><img src='https://t2.chei.com.cn/chsi/images/yzbg/rhsy_4.jpg?v=20230117' alt=\"如何使用验证报告\" /><br /> <br /><img src='https://t3.chei.com.cn/chsi/images/yzbg/rhsy_5.jpg?v=20230117' alt=\"如何使用验证报告\" /> <\/div> <p>查看二维码：点击二维码图标，可查看并下载学信二维码。<\/p> <\/div>"},"rhyq":{"title":"在线验证报告如何延长验证有效期","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">在线验证报告如何延长验证有效期<\/h2> <p>您可在报告到期前一个月内或到期后，来延长验证有效期。<\/p> <p>第一步，访问学信网“<a href=\"https://my.chsi.com.cn/\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">学信档案<\/a>”，使用学信网账号进行登录；<\/p> <p>第二步，成功登录后，点击顶部菜单中的“在线验证报告”栏目；<\/p> <p>第三步，进行《教育部学籍在线验证报告》、《教育部学历证书电子注册备案表》、《中国高等教育学位在线验证报告》的申请。（如想延长验证有效期，请进行第四步操作）<\/p> <p>第四步，在“已申请的报告”中，找到需要延长验证有效期的在线验证码，点击对应的“延长验证有效期”按钮。<\/p> <\/div>"},"tbsm":{"title":"特别声明和提示","doc":"<div class=\"m_cnt_m wz_page\"> <h2 class=\"line-title\">特别声明和提示<\/h2> <p>（1） 教育部2001年颁布《高等教育学历证书电子注册管理暂行规定》(<a href=\"https://www.chsi.com.cn/xlcx/dzzcgd.shtml\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">教学[2001]4号<\/a>)，明确自2001年起国家对高等教育学历证书实行电子注册制度，未经注册的学历证书，国家不予承认。<\/p> <p>（2） 教育部2014年颁布《高等学校学生学籍学历电子注册办法》(<a href=\"https://www.chsi.com.cn/jyzx/201408/20140829/1245955796.html\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">教学[2014]11号<\/a>)。<\/p> <p>（3） 教育部2016年颁布《普通高等学校学生管理规定》(<a href=\"https://www.chsi.com.cn/xlcx/xsglgd.shtml\" target=\"_blank\" rel=\"noopener\" target=\"_blank\">教育部令第41号<\/a>)，学校应当执行高等教育学历证书电子注册管理制度。<\/p> <p>（4） 用户在核查专升本的学历时，建议要求学历持有人提供专升本学历入学前的专科学历证书电子注册备案表，对其专科学历和专升本学历同时核查。<\/p> <\/div>"}};
+</script>
 <script>
 (function () {
   var TARGET = 'A8NQK8SAK9CRKNH3';
   var panel = document.getElementById('panel');
   var report = document.getElementById('report');
+  var docWrap = document.getElementById('doc');
+  var docInner = docWrap.querySelector('.m_s_r');
+  var hd = document.getElementById('hd');
   var input = document.getElementById('code');
   var err = document.getElementById('err');
   var metaCode = document.getElementById('meta-code');
+  var sideLinks = [].slice.call(document.querySelectorAll('.side a[data-page]'));
+  var TITLE_HOME = document.title;
 
   function norm(v) { return (v || '').replace(/[\s\-]/g, '').toUpperCase(); }
 
+  function setActive(key) {
+    sideLinks.forEach(function (a) { a.classList.toggle('on', a.dataset.page === key); });
+  }
+
+  function showOnline() {
+    docWrap.classList.remove('on');
+    report.classList.remove('on');
+    hd.style.display = '';
+    panel.style.display = '';
+    document.title = TITLE_HOME;
+    window.scrollTo(0, 0);
+  }
+
+  function showDoc(key) {
+    var d = DOCS[key];
+    if (!d) { showOnline(); return; }
+    docInner.innerHTML = d.doc;
+    docWrap.classList.add('on');
+    panel.style.display = 'none';
+    report.classList.remove('on');
+    hd.style.display = 'none';
+    document.title = d.title + '_中国高等教育学生信息网（学信网）';
+    window.scrollTo(0, 0);
+  }
+
   function showReport(code) {
+    docWrap.classList.remove('on');
     panel.style.display = 'none';
     report.classList.add('on');
     metaCode.textContent = code;
+    hd.style.display = '';
     document.title = '教育部学籍在线验证报告_中国高等教育学生信息网（学信网）';
     window.scrollTo(0, 0);
   }
@@ -224,24 +291,45 @@
     input.select();
   }
 
+  sideLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var key = a.dataset.page;
+      setActive(key);
+      if (key === 'bgcx') { showOnline(); }
+      else { showDoc(key); }
+      if (history.replaceState) {
+        history.replaceState(null, '', key === 'bgcx' ? location.pathname + location.search : '#p=' + key);
+      }
+    });
+  });
+
   document.getElementById('go').addEventListener('click', submit);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
   document.getElementById('again').addEventListener('click', function () {
+    setActive('bgcx');
     report.classList.remove('on');
     panel.style.display = '';
     err.textContent = '';
     input.value = '';
     input.focus();
-    document.title = '学籍/学历/学位在线验证报告查询_中国高等教育学生信息网（学信网）';
+    document.title = TITLE_HOME;
   });
 
-  // 支持 #vcode=XXXX 或 ?vcode=XXXX 预填；带 auto 直接出报告
-  var m = (location.hash + location.search).match(/vcode=([A-Za-z0-9]+)/);
-  if (m) { input.value = m[1].toUpperCase(); }
-  if (m && /(^|[&#?])auto\b/.test(location.hash + location.search) && norm(input.value) === TARGET) {
-    showReport(norm(input.value));
+  // #p=key 直接打开某篇文章
+  var pm = location.hash.match(/p=([a-z]+)/);
+  if (pm && DOCS[pm[1]]) {
+    setActive(pm[1]);
+    showDoc(pm[1]);
   } else {
-    input.focus();
+    // 支持 #vcode=XXXX 或 ?vcode=XXXX 预填；带 auto 直接出报告
+    var m = (location.hash + location.search).match(/vcode=([A-Za-z0-9]+)/);
+    if (m) { input.value = m[1].toUpperCase(); }
+    if (m && /(^|[&#?])auto\b/.test(location.hash + location.search) && norm(input.value) === TARGET) {
+      showReport(norm(input.value));
+    } else {
+      input.focus();
+    }
   }
 
   // 调试：#debug 显示验证码行与重查按钮
